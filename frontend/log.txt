@@ -1,0 +1,5 @@
+here we have used context provider so that we need to pass the same props again and again in differnct components we can just access the same props in differnt components in context api
+
+in fooditem component to maintain the count of fooditem we are using the useState for each fooditem since there are ery large no of food item maintaining the state of count for each fooditem is not a good practcie that will make you software slow
+
+wrap <App/> with <BrowserRouter> in main.jsx

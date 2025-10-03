@@ -1,0 +1,95 @@
+.cart{
+    margin-top: 100px;
+}
+.cartitemstitle{
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 0.5fr;
+    align-items: center;
+    color:grey;
+    font-size: max(1vw,14px);
+}
+.cartitems {
+    margin: 10px 0px;
+    color: black;
+}
+.cartitems img{
+    width: 50px;   
+}
+.cart .cartitemslist  hr{
+    height: 1.1px;
+    background-color: rgb(202, 198, 198);
+    border: none;
+}
+.cartitems .cross{
+    cursor: pointer;
+}
+.cartbottom{
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: max(12vw,20px);
+}
+.carttotal{
+    /* flex:1 means the other componetnt will take up its natural space if no width is allocated to it while remaining space will be occupied by carttotal */
+    flex: 1;  
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.carttotaldetails{
+    display: flex;
+    justify-content: space-between;
+}
+.cart hr{
+    margin: 10px 0px;
+}
+
+.carttotal button{
+    padding: 12px 0px;
+    background-color: tomato;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: max(200px,15vw);
+
+}
+.cartpromocode{
+    flex: 1;
+}
+.cartpromocode p{
+    color: #555;
+}
+.cartpromocodeinput{
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaeaea;
+    border-radius: 4px;
+}
+.cartpromocodeinput input{
+    padding-left: 10px;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+.cartpromocodeinput button{
+    width: max(10vw,150px);
+    padding: 12px 5px;
+    background-color: black;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+
+@media (max-width:750px){
+    .cartbottom{
+        flex-direction: column-reverse;
+    }
+    .cartpromocode{
+        justify-content: start;
+    }
+}

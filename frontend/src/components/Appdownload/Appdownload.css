@@ -1,0 +1,26 @@
+.appdownload{
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: max(3vw,30px);
+    margin:auto auto;
+    padding-top: 40px;
+    gap: 20px;
+}
+.platform{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: max(10px,2vw);
+    margin-top: 40px;
+}
+.platform img{
+    width: max(30vw,120px);
+    max-width: 180px;
+    transition: 0.5s;
+    cursor: pointer;
+}
+.platform img:hover{
+    transform: scale(1.1);
+}

@@ -1,0 +1,55 @@
+npm i axios react-toastify react-router-dom
+
+Axios :-
+used in place of fetch() to make HTTP requests (GET, POST, PUT, DELETE) from frontend or backend, with automatic JSON handling, easier error management, and support for sending files.
+
+1)It lets your React app talk to a backend or external API.
+Think of it as the bridge between frontend (React) and backend (Express, Node.js, MongoDB, etc.).
+
+2)Makes HTTP requests easily
+Common request types:
+GET → fetch data from backend
+POST → send new data to backend
+PUT → update existing data
+DELETE → remove data
+
+3) Axios automatically converts JavaScript objects into JSON when sending requests.
+Can also send files/images using FormData.
+
+SYNTAX:-
+GET METHOD:-
+const response=await axios.get("http://localhost:4000/api/food/list")
+
+POST METHOD
+CASE1) ONLY TEXT DATA ,NO FILE
+axios.post("http://localhost:4000/api/food/add", {
+  name: "Pizza",
+  desc: "Cheesy pizza",
+  price: 299,
+  category: "Italian"
+})
+
+case2) WITH FormData IF ANY FILE UPLOAD IS THERE
+const formData = new FormData();
+formData.append("name", "Pizza");
+formData.append("desc", "Cheesy pizza");
+formData.append("price", 299);
+formData.append("category", "Italian");
+formData.append("image", selectedFile); // file input
+
+axios.post("http://localhost:4000/api/food/add", formData)
+
+DELETE METHOD
+axios.delete("http://localhost:4000/api/food/delete/12345")
+
+PATCH METHOD(UPDATES ONLY SPECIFIC FIELDS)
+axios.patch("http://localhost:4000/api/food/update/12345", {
+  price: 399
+});
+
+----------------------------------------------------
+
+wrap <App/> with <BrowserRouter> in main.jsx
+
+----------------------------------------------------
+we have added preview page functionality in add product page

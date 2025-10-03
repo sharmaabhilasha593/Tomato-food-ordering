@@ -1,0 +1,144 @@
+jsonwebtoken-using this we will create the authentication system
+bcrypt :- we will encrypt the data of user and store in database
+cors:- using this we will give permission to frontend to connect with the backend
+dotenv :-using this package we can use the environment variable in our project
+multer:-using this package we can create the image store system
+stripe : -using this package we can add the payment gateways on the webpage
+validator:- using this package we can check the  passowrd or email id is valid or not
+        Example: email valid hai ya nahi, password strong hai ya nahi, URL sahi hai ya nahi.
+bodyparser-using this package we parse the data coming from the user
+        but in todays project you should use below code instead of bodyparser
+            app.use(express.json());
+            app.use(express.urlencoded({ extended: true }));
+
+CHANGE IN PACKAGE.JSON:--
+    "type":"module",
+    "scripts": {
+       "server": "nodemon server.js"
+    },
+  
+MIDDLEWARE
+1) app.use(express.json())
+    It tells Express:
+    👉 “Whenever someone sends JSON data in a request body (like in a POST request), please automatically parse it into a JavaScript object.”
+Without it:
+req.body  // undefined
+
+With it:
+req.body  // { name: "Abhilasha", age: 21 }
+
+2) app.use(cors())
+CORS = Cross-Origin Resource Sharing.
+By default, browsers block requests from React (http://localhost:5173) to Node (http://localhost:5000).
+
+cors() middleware tells Express:
+👉 “Allow other domains (like your frontend) to access my backend.”
+
+SETTING UP database USING MONGODB ATLAS
+to store the data on cloud rather than on local storage
+Ye database online (cloud pe) chalta hai → aap kahin se bhi connect kar sakte ho (frontend, backend, mobile app).
+
+Steps:-
+
+
+config folder--
+db.js   # Database connection (MongoDB / SQL etc.)
+
+server.js 
+import connectDB function and setup db connection
+
+models->foodmodel.js
+create foodmodel
+
+controllers->foodcontroller.js
+Controllers are responsible for handling the logic for your routes, like creating, reading, updating, and deleting (CRUD) data.
+isme sirf functions hote hai jo differnt routes par perform hone hai like getAllFood,getFoodById, createFood,updateFood,deleteFood,
+
+routes->foodRoute.js
+defining routes  
+
+open server.js and create api endpoint
+app.use("/api/food",foodRouter)
+
+What it means here:
+👉 Every route inside foodRouter will now be prefixed with /api/food.
+Suppose your foodRouter (in routes/foodRouter.js) has:
+foodRouter.post("/add", addFood);
+foodRouter.get("/list", getFood);
+
+The actual routes become:
+POST /api/food/add → runs addFood
+GET /api/food/list → runs getFood
+
+Why prefix with /api/food?
+Organization – You know all routes starting with /api/food belong to food.
+Avoid conflicts – If you later add userRouter, you can mount it as:
+        app.use("/api/user", userRouter);
+
+        Then you get:
+        /api/user/login
+        /api/user/register
+        /api/user/profile
+
+foodRoute.js
+foodRouter.post("/add",addFood)
+and
+image storage using multer
+->creating a diskstorage where our images file will be stored in "uploads" folder
+
+foodcontroller.js
+make function to add food item to database
+
+server.js
+app.use("/images",express.static("uploads"))
+    This Makes the uploads folder publicly accessible.
+Any file inside uploads/ can now be requested via a URL.
+Without this, files in uploads/ are private to your server — you can’t access them from the browser or frontend.
+
+Suppose a file is saved as:
+uploads/1759249426765-food_3.png
+
+With the middleware, you can access it in the browser or frontend at:
+http://localhost:4000/images/1759249426765-food_3.png
+"/images" in the URL → tells Express to look inside the uploads folder.
+
+
+addfood api endpoint successgully done
+
+---------------------------------------------
+now listfood api endpoint
+
+to add notification use toastify
+and Dont forget to add in <ToastContainer/> in main funciton of component
+
+--------------------------------------------------------------------------------------------
+User Authentication system
+Make new file usercontroller.js in controller folder
+and make userroute.js in Route folder
+and make usermodel in models folder
+
+step2) import usermodel in usercontroller file and other packages
+
+step3) create loginuser function and registeruser function
+
+step4) go to userroute file and import express and loginuser and registeruser functin and create userRouter=express.Router()
+then create routes for login and register
+
+step5) go to server.js file and import userRouter and create api endpoints for user authentication
+
+step6) after creating user you need to send token as response for this store JWT-SECRET in .env file and import it in server.js
+
+--------------------------------------------------------
+Adding the item to cart
+create cartcontroller , cartRoute and api endpoint in server.js
+
+To add to cart of particular user sbse pehle user logged in hone chahiye and we need tokken of the user that is logged taaki agr wo kuch cart mein add kre to databse mein usi ki entry mein cart item update ho
+so we will create a middleware for that :
+1) to ensure that user is logged in before accessing the cart
+2) to identify the logged in user (kiski cart mein item add ya remove krna hai)
+
+middleware->
+1) take the token from the user in header 
+2) destructure the header to get the token in middleware
+
+so while requesting to make changes in cart we will not send user id directly we will send id as a token in headers and the auth middleware will decode the token and fetch out the id

@@ -1,0 +1,36 @@
+.add{
+    width: 70%;
+    margin-left: max(5vw,25px);
+    margin-top: 50px;
+    color: #4d4c4c;
+    font-size: 16px;
+}
+.add form{
+    gap: 20px;
+}
+
+.addimg img{
+    width: 120px;
+}
+.addname,.adddesc{
+    width: max(40%,280px);
+}
+.addname input,.adddesc textarea{
+    padding: 10px;
+}
+.addcatprice{
+    display: flex;
+    gap: 30px;
+}
+.addcatprice select,.addcatprice input{
+    max-width: 120px;
+    padding: 10px;
+
+}
+.addbtn{
+    max-width:120px;
+    padding: 10px;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
